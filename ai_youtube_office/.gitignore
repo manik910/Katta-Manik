@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+output/*
+!output/.gitkeep
+logs/*
+!logs/.gitkeep
+secrets/
+*.mp4
+*.mp3
+*.wav
+*.srt

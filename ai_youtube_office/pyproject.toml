@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-youtube-office"
+version = "0.1.0"
+description = "Multi-agent YouTube Shorts production pipeline built with LangGraph."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "live: hits real YouTube Data API and Google Trends (requires YOUTUBE_API_KEY)",
+]

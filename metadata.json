@@ -1,0 +1,6 @@
+{
+  "name": "AI YouTube Office — LangGraph Workbench",
+  "description": "Step-by-step Python LangGraph architecture and code workbench for an automated 7-agent YouTube Shorts production office.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
