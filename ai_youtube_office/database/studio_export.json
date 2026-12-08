@@ -1,0 +1,419 @@
+{
+  "officeName": "Katta Manik",
+  "exportedAt": "2026-12-08T10:51:55.651Z",
+  "databaseFile": "database/ai_youtube_office.db",
+  "engine": "SQLite 3",
+  "videoFormat": "short",
+  "tables": [
+    "channels",
+    "video_runs",
+    "visual_beats",
+    "fact_checks",
+    "characters_3d",
+    "vfx_configs",
+    "published_history",
+    "audit_logs"
+  ],
+  "channel": {
+    "channelName": "KATTA MANIK",
+    "niche": "# SHARU BHAI ❤️ TOMATO – THE SECRET LOVE",
+    "language": "Telugu",
+    "creatorAngle": "# SHARU BHAI ❤️ TOMATO – THE SECRET LOVE",
+    "customPrompt": "# SHARU BHAI ❤️ TOMATO – THE SECRET LOVE **YouTube Channel:** kattamanik  **Video format:** 9:16 Vertical Shorts   **Duration:** 30 seconds   **Quality:** 4K, cinematic 3D animation   **Genre:** Romance + Mystery + Suspense + Comedy  ### Main Characters - **Sharu Bhai:** A funny, stylish young man who falls in love easily. - **Tomato:** A cute, beautiful anthropomorphic red tomato girl with expressive eyes and a sweet voice.  Keep both characters' faces, costumes, colors and voices consistent throughout the video.  ### Scene 1 – First Meeting (0–7 seconds) Sharu Bhai walks through a beautiful garden. Suddenly, he sees a cute tomato girl sitting under a tree.  **Sharu Bhai (Telugu):** \"అమ్మో! ఇంత అందమైన టమాటాను నేనెప్పుడూ చూడలేదు!\"  Romantic background music begins.  ### Scene 2 – Love Begins (7–14 seconds) Tomato smiles and gives Sharu Bhai a mysterious red heart-shaped object.  **Tomato"
+  },
+  "activeRunId": "run_20261208105142",
+  "managerDecision": "pending",
+  "scriptPackage": {
+    "topic": "Sharu Bhai and Tomato's Midnight Coding Coffee Date",
+    "channelName": "KATTA MANIK",
+    "videoFormat": "short",
+    "language": "Telugu",
+    "creatorAngle": "# SHARU BHAI ❤️ TOMATO – THE SECRET LOVE",
+    "seriesContext": null,
+    "hook3s": "Midnight coffee, Python scripts, and a tomato? Sharu Bhai is in love with code!",
+    "narrationScript": "Sharu Bhai, hamara tech ka khiladi, aaj midnight mein coding kar raha hai. Lekin side mein kaun hai? Ek pyaari si Tomato! Ye koi aam sabzi nahi, ye Sharu Bhai ki secret coding partner hai. Saath milkar Python mein RAG pipeline bana rahe hain. Dekho, coding itni romantic ho sakti hai? Tomato ke expressive eyes aur Sharu Bhai ka style, kya kamaal ki jodi hai! Ye midnight coffee date aur system architecture ka sangam sirf KATTA MANIK par dekhiye. Data structure se lekar model training tak, ye dono har code block ko perfect bana dete hain. Agar aapko bhi aise tech aur fun ka tadka chahiye, toh turant subscribe kijiye KATTA MANIK ko. Coding, coffee, aur pyaar—ye hai asli tech life ka raaz!",
+    "wordCount": 124,
+    "estimatedDurationSec": 50.6,
+    "originalityOverlap": 0,
+    "title": "Sharu Bhai and Tomato: The Midnight Coding Date | KATTA MANIK",
+    "description": "Sharu Bhai and Tomato share a secret midnight coding session. Discover how they build LLM pipelines together only on KATTA MANIK. #Shorts\n\nSources:\n- Python Official Documentation: https://docs.python.org/3/\n- LangChain Documentation: https://python.langchain.com/docs/introduction/\n\n#kattamanik #KattaManikStudio #Shorts #YouTubeShorts #TechShorts #TeluguTech #TeluguAI #SharuBhai #TomatoTech",
+    "tags": [
+      "SharuBhai",
+      "TomatoTech",
+      "PythonProgramming",
+      "RAG",
+      "LLM",
+      "CodingLife",
+      "KATTA MANIK",
+      "TechComedy"
+    ],
+    "hashtags": [
+      "#kattamanik",
+      "#KattaManikStudio",
+      "#Shorts",
+      "#YouTubeShorts",
+      "#TechShorts",
+      "#TeluguTech",
+      "#TeluguAI",
+      "#SharuBhai",
+      "#TomatoTech",
+      "#PythonProgramming",
+      "#RAG",
+      "#LLM",
+      "#CodingLife",
+      "#KATTAMANIK"
+    ],
+    "hashtagGroups": {
+      "branded": [
+        "#kattamanik",
+        "#KattaManikStudio"
+      ],
+      "viral": [
+        "#Shorts",
+        "#YouTubeShorts",
+        "#TechShorts",
+        "#ViralTech"
+      ],
+      "trendingIndia": [
+        "#TeluguTech",
+        "#TeluguAI",
+        "#TeluguYouTube"
+      ],
+      "niche": [
+        "#SharuBhai",
+        "#TomatoTech",
+        "#PythonProgramming",
+        "#RAG",
+        "#LLM",
+        "#CodingLife",
+        "#KATTAMANIK"
+      ],
+      "all": [
+        "#kattamanik",
+        "#KattaManikStudio",
+        "#Shorts",
+        "#YouTubeShorts",
+        "#TechShorts",
+        "#TeluguTech",
+        "#TeluguAI",
+        "#SharuBhai",
+        "#TomatoTech",
+        "#PythonProgramming",
+        "#RAG",
+        "#LLM",
+        "#CodingLife",
+        "#KATTAMANIK"
+      ]
+    },
+    "thumbnailSpec": {
+      "headline": "Sharu Bhai and Tomato: The Midnight Coding Date |...",
+      "subline": "Midnight coffee, Python scripts, and a tomato? Sharu Bhai is in l...",
+      "badgeText": "FACT-CHECKED · 2 SOURCES",
+      "sourceSummary": "Verified: docs.python.org · python.langchain.com",
+      "sourceDomains": [
+        "docs.python.org",
+        "python.langchain.com"
+      ],
+      "channelName": "KATTA MANIK",
+      "accentColor": "#38bdf8",
+      "visualTheme": "coding",
+      "updatedAt": "2026-12-08T10:51:49.039Z"
+    },
+    "visualBeats": [
+      {
+        "beatIndex": 1,
+        "startSec": 0,
+        "endSec": 12,
+        "spokenLine": "Sharu Bhai, hamara tech ka khiladi, aaj midnight mein coding kar raha hai. Lekin side mein kaun hai? Ek pyaari si Tomato!",
+        "onScreenText": "Midnight Coding Session",
+        "pexelsSearchQuery": "programmer working at night with coffee"
+      },
+      {
+        "beatIndex": 2,
+        "startSec": 13,
+        "endSec": 25,
+        "spokenLine": "Ye koi aam sabzi nahi, ye Sharu Bhai ki secret coding partner hai. Saath milkar Python mein RAG pipeline bana rahe hain.",
+        "onScreenText": "Python RAG Pipeline",
+        "pexelsSearchQuery": "digital code lines on screen"
+      },
+      {
+        "beatIndex": 3,
+        "startSec": 26,
+        "endSec": 40,
+        "spokenLine": "Dekho, coding itni romantic ho sakti hai? Tomato ke expressive eyes aur Sharu Bhai ka style, kya kamaal ki jodi hai!",
+        "onScreenText": "The Secret Love",
+        "pexelsSearchQuery": "romantic sunset cinematic lighting"
+      },
+      {
+        "beatIndex": 4,
+        "startSec": 41,
+        "endSec": 52,
+        "spokenLine": "Ye midnight coffee date sirf KATTA MANIK par dekhiye. Agar aapko bhi aise tech ka tadka chahiye, toh subscribe kijiye KATTA MANIK ko.",
+        "onScreenText": "Subscribe KATTA MANIK",
+        "pexelsSearchQuery": "coffee cup on laptop desk"
+      }
+    ],
+    "factChecks": [
+      {
+        "claim": "Python is the primary language for AI and LLM development frameworks.",
+        "sourceTitle": "Python Official Documentation",
+        "sourceUrl": "https://docs.python.org/3/"
+      },
+      {
+        "claim": "RAG (Retrieval-Augmented Generation) is a standard architecture for LLM context optimization.",
+        "sourceTitle": "LangChain Documentation",
+        "sourceUrl": "https://python.langchain.com/docs/introduction/"
+      }
+    ],
+    "usesSyntheticVoiceOrMedia": true
+  },
+  "character3d": {
+    "enabled": true,
+    "full3dStage": true,
+    "name": "Sharu-Bot 9000",
+    "roleTitle": "Lead Developer Persona",
+    "archetype": "tech-founder",
+    "propType": "holo-tablet",
+    "motion": "presenter-talk",
+    "cameraMode": "dynamic-cuts",
+    "primaryColor": "#1e293b",
+    "secondaryColor": "#334155",
+    "accentColor": "#38bdf8",
+    "skinTone": "#d4a373",
+    "scale": 1.05
+  },
+  "vfxConfig": {
+    "aiStyleLabel": "3D Cinematic Anime",
+    "cameraMotion": "cinematic-drift",
+    "transition": "crossfade",
+    "vfxOverlay": "light-leaks",
+    "colorGrade": "cinematic-warm",
+    "captionAnim": "karaoke-highlight",
+    "accentColor": "#f43f5e",
+    "vfxIntensity": 15,
+    "motionSpeed": 1.2,
+    "showWaveform": true,
+    "sceneOverrides": [
+      {
+        "beatIndex": 1,
+        "cameraMotion": "pan-left",
+        "transition": "crossfade",
+        "vfxOverlay": "light-leaks",
+        "sceneIndex": 0
+      },
+      {
+        "beatIndex": 2,
+        "cameraMotion": "pulse-zoom",
+        "transition": "glitch-cut",
+        "vfxOverlay": "matrix-rain",
+        "sceneIndex": 1
+      },
+      {
+        "beatIndex": 3,
+        "cameraMotion": "cinematic-drift",
+        "transition": "zoom-whip",
+        "vfxOverlay": "spark-embers",
+        "sceneIndex": 2
+      },
+      {
+        "beatIndex": 4,
+        "cameraMotion": "ken-burns-in",
+        "transition": "slide-up",
+        "vfxOverlay": "neon-grid",
+        "sceneIndex": 3
+      }
+    ]
+  },
+  "publishedHistoryCount": 11,
+  "publishedHistory": [
+    {
+      "runId": "run_20261208102935",
+      "topic": "Debugging the Tomato API: Real-time Production Crashes",
+      "title": "Debugging the Tomato API: Stop Production Crashes Instantly",
+      "channelName": "KATTA MANIK",
+      "uploadedAt": "2026-12-08T10:31:38.641Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208075759",
+      "topic": "AI Character Consistency in 3D Animation",
+      "title": "Master AI Character Consistency: Pro Pipeline Tips",
+      "channelName": "KATTA MANIK",
+      "uploadedAt": "2026-12-08T08:01:16.427Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208074506",
+      "topic": "# SHARU BHAI ❤️ TOMATO – THE SECRET LOVE **YouTube Channel:** kattamanik  **Video format:** 9:16 Vertical Shorts   **Duration:** 30 seconds   **Quality:** 4K, cinematic 3D animation   **Genre:** Roman",
+      "title": "Sharu Bhai's Secret Tomato Love Story: A 4K Animated Romance!",
+      "channelName": "KATTA MANIK",
+      "uploadedAt": "2026-12-08T07:48:28.833Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208074506",
+      "topic": "Tomato's Secret AI Algorithm: Sharu Bhai realizes Tomato is actually an advanced chatbot",
+      "title": "Sharu Bhai's Girlfriend is an AI?! Tomato's Secret Algorithm Exposed",
+      "channelName": "KATTA MANIK",
+      "uploadedAt": "2026-12-08T07:45:42.361Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208074241",
+      "topic": "Sharu Bhai learns Python for Tomato: Automated Love Letters with GPT-4",
+      "title": "Sharu Bhai's Python Hack: Automated AI Love Letters for Tomato",
+      "channelName": "KATTA MANIK",
+      "uploadedAt": "2026-12-08T07:42:59.440Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208073935",
+      "topic": "Generative AI API Integrations for Personal Projects",
+      "title": "Secure Your AI API Keys Like A Pro",
+      "channelName": "KATTA MANIK",
+      "uploadedAt": "2026-12-08T07:41:37.627Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208073344",
+      "topic": "LLM Fine-tuning on Local Hardware",
+      "title": "Fine-Tune LLMs Locally: Save Big with QLoRA",
+      "channelName": "KATTA MANIK",
+      "uploadedAt": "2026-12-08T07:37:47.090Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208073344",
+      "topic": "AI Agent Build-a-longs using CrewAI",
+      "title": "Stop Building Single Agents! CrewAI Team Workflow Guide",
+      "channelName": "AI Tech Studio",
+      "uploadedAt": "2026-12-08T07:34:16.614Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208073206",
+      "topic": "Corporate vs Startup Reality for Junior Devs",
+      "title": "Corporate vs Startup Dev Life: What Actually Happens?",
+      "uploadedAt": "2026-12-08T07:32:28.901Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208072358",
+      "topic": "AI Agent Implementation using LangChain and Python",
+      "title": "Stop Hardcoding AI Agents: Use LangGraph Instead",
+      "uploadedAt": "2026-12-08T07:25:52.373Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    },
+    {
+      "runId": "run_20261208071957",
+      "topic": "Practical GenAI Prompt Engineering for Python Developers",
+      "title": "Stop Hardcoding LLM Prompts: Use Jinja2 for Python AI Apps",
+      "uploadedAt": "2026-12-08T07:21:09.662Z",
+      "privacyStatus": "private",
+      "containsSyntheticMedia": true
+    }
+  ],
+  "auditLogs": [
+    {
+      "time": "16:21:55",
+      "agent": "manager",
+      "step": "await_human_approval",
+      "status": "started",
+      "detail": "Video ready & playing for run run_20261208105142 — approve to save to private publish kit"
+    },
+    {
+      "time": "16:21:55",
+      "agent": "manager",
+      "step": "automated_quality_audit",
+      "status": "started",
+      "detail": "Checking hook, sources, originality, licenses, history"
+    },
+    {
+      "time": "16:21:55",
+      "agent": "editor",
+      "step": "assemble_video_and_captions",
+      "status": "completed",
+      "detail": "Assembled final_short_9x16 (4 auto-synced beats) + thumbnail.jpg"
+    },
+    {
+      "time": "16:21:54",
+      "agent": "editor",
+      "step": "assemble_video_and_captions",
+      "status": "started",
+      "detail": "Auto-syncing 1080x1920 scenes, caption timeline, and @KATTA MANIK thumbnail"
+    },
+    {
+      "time": "16:21:54",
+      "agent": "visuals",
+      "step": "fetch_reality_media",
+      "status": "completed",
+      "detail": "Loaded 4 reality scenes (4 live open-license photos via AI-Matched Real Photos (Wikipedia / Wikimedia)) & AI motion \"3D Cinematic Anime\""
+    },
+    {
+      "time": "16:21:49",
+      "agent": "visuals",
+      "step": "fetch_reality_media",
+      "status": "started",
+      "detail": "Fetching free real-world photography & AI scene motion for \"Sharu Bhai and Tomato's Midnight Coding Coffee Date\""
+    },
+    {
+      "time": "16:21:49",
+      "agent": "voice",
+      "step": "synthesize_voiceover",
+      "status": "warning",
+      "detail": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 10, model: gemini-3.8-flash-lite-tts, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 21h8m10.732481842s."
+    },
+    {
+      "time": "16:21:49",
+      "agent": "voice",
+      "step": "synthesize_voiceover",
+      "status": "started",
+      "detail": "Generating Telugu narration audio"
+    },
+    {
+      "time": "16:21:49",
+      "agent": "writer",
+      "step": "persist_script_package",
+      "status": "completed",
+      "detail": "9:16 Short: 124 words (~50.6s), 2 sources, 14 hashtags"
+    },
+    {
+      "time": "16:21:49",
+      "agent": "visuals",
+      "step": "develop_3d_character",
+      "status": "completed",
+      "detail": "Developed 3D host \"Sharu-Bot 9000\" (tech-founder, prop: holo-tablet) for \"Sharu Bhai and Tomato's Midnight Coding Coffee Date\""
+    },
+    {
+      "time": "16:21:46",
+      "agent": "writer",
+      "step": "ground_facts_and_draft",
+      "status": "started",
+      "detail": "Drafting Telugu 9:16 Short for \"Sharu Bhai and Tomato's Midnight Coding Coffee Date\""
+    },
+    {
+      "time": "16:21:46",
+      "agent": "researcher",
+      "step": "rank_topics",
+      "status": "completed",
+      "detail": "Top pick: \"Sharu Bhai and Tomato's Midnight Coding Coffee Date\" (92.9/100)"
+    },
+    {
+      "time": "16:21:42",
+      "agent": "researcher",
+      "step": "start_research",
+      "status": "started",
+      "detail": "Scanning rising India topics in \"# SHARU BHAI ❤️ TOMATO – THE SECRET LOVE\" (Telugu)"
+    }
+  ]
+}

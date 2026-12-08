@@ -14,6 +14,7 @@ interface LiveVfxCanvasMonitorProps {
   channelName: string;
   vfx: VfxConfig;
   character3d?: Character3DConfig;
+  videoFormat?: 'short' | 'long';
   isPlaying: boolean;
   onSeek?: (seconds: number) => void;
 }
@@ -26,9 +27,13 @@ export default function LiveVfxCanvasMonitor({
   channelName,
   vfx,
   character3d = DEFAULT_CHARACTER_3D,
+  videoFormat = 'short',
   isPlaying,
   onSeek,
 }: LiveVfxCanvasMonitorProps) {
+  const canvasWidth = videoFormat === 'long' ? 960 : 540;
+  const canvasHeight = videoFormat === 'long' ? 540 : 960;
+
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imagesRef = useRef<Array<HTMLImageElement | null>>([]);
   const stageRef = useRef<ThreeCharacterStage | null>(null);
@@ -39,6 +44,9 @@ export default function LiveVfxCanvasMonitor({
     channelName,
     vfx,
     character3d,
+    videoFormat,
+    canvasWidth,
+    canvasHeight,
     isPlaying,
   });
 
@@ -49,6 +57,9 @@ export default function LiveVfxCanvasMonitor({
     channelName,
     vfx,
     character3d,
+    videoFormat,
+    canvasWidth,
+    canvasHeight,
     isPlaying,
   };
 
@@ -59,7 +70,14 @@ export default function LiveVfxCanvasMonitor({
     }
   }, [character3d]);
 
-  // Preload 9:16 studio b-roll images once
+  // Resize Three.js viewport cleanly when switching between Short (9:16) and Long (16:9)
+  useEffect(() => {
+    if (stageRef.current) {
+      stageRef.current.resize(canvasWidth, canvasHeight);
+    }
+  }, [canvasWidth, canvasHeight]);
+
+  // Preload studio b-roll images once
   useEffect(() => {
     let active = true;
     Promise.all(
@@ -90,7 +108,11 @@ export default function LiveVfxCanvasMonitor({
 
     let stage: ThreeCharacterStage | null = null;
     try {
-      stage = new ThreeCharacterStage(540, 960, propsRef.current.character3d);
+      stage = new ThreeCharacterStage(
+        propsRef.current.canvasWidth,
+        propsRef.current.canvasHeight,
+        propsRef.current.character3d
+      );
       stageRef.current = stage;
     } catch {
       stage = null;
@@ -105,7 +127,7 @@ export default function LiveVfxCanvasMonitor({
       if (canvas) {
         const ctx = canvas.getContext('2d');
         if (ctx) {
-          const safeTotal = Math.max(4, p.totalDuration || 48);
+          const safeTotal = Math.max(4, p.totalDuration || (p.videoFormat === 'long' ? 150 : 48));
           const idleSec = (now - idleOrigin) / 1000;
           const displayTime = p.isPlaying
             ? p.currentTime
@@ -119,17 +141,19 @@ export default function LiveVfxCanvasMonitor({
                     beatIndex: 1,
                     startSec: 0,
                     endSec: 12,
-                    onScreenText: '3D Character & VFX Ready',
+                    onScreenText:
+                      p.videoFormat === 'long'
+                        ? 'Katta Manik 16:9 Long Video Ready'
+                        : 'Katta Manik 9:16 Short Ready',
                     spokenLine:
-                      'Enter a video prompt or run the AI Office to develop a topic-matched 3D character.',
+                      'Give any prompt to Katta Manik to generate your 3D animated Long or Short video.',
                   },
                 ];
 
           const beatCount = Math.max(activeBeats.length, 1);
-          const beatIdx = Math.min(
-            beatCount - 1,
-            Math.floor((Math.max(0, displayTime) / safeTotal) * beatCount)
-          );
+          const exactBeat = (Math.max(0, displayTime) / safeTotal) * beatCount;
+          const beatIdx = Math.min(beatCount - 1, Math.floor(exactBeat));
+          const beatProgress = Math.max(0, Math.min(1, exactBeat - beatIdx));
 
           let characterCanvas: HTMLCanvasElement | null = null;
           if (stage && p.character3d.enabled) {
@@ -138,7 +162,9 @@ export default function LiveVfxCanvasMonitor({
               motionTime,
               beatIdx,
               p.isPlaying,
-              p.vfx.motionSpeed
+              p.vfx.motionSpeed,
+              activeBeats[beatIdx]?.spokenLine || '',
+              beatProgress
             );
           }
 
@@ -187,7 +213,7 @@ export default function LiveVfxCanvasMonitor({
     const rect = e.currentTarget.getBoundingClientRect();
     const clickY = (e.clientY - rect.top) / rect.height;
     // Allow scrubbing when clicking near the bottom progress bar
-    if (clickY >= 0.88) {
+    if (clickY >= 0.86) {
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       onSeek(Number((ratio * Math.max(4, totalDuration)).toFixed(1)));
     }
@@ -196,11 +222,11 @@ export default function LiveVfxCanvasMonitor({
   return (
     <canvas
       ref={canvasRef}
-      width={540}
-      height={960}
+      width={canvasWidth}
+      height={canvasHeight}
       onClick={handleCanvasClick}
       className="w-full h-full object-cover block cursor-pointer"
-      aria-label="Live 9:16 3D character and VFX animated video preview"
+      aria-label={`Live ${videoFormat === 'long' ? '16:9 Long' : '9:16 Short'} 3D character and VFX animated video preview`}
     />
   );
 }

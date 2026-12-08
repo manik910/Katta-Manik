@@ -666,6 +666,16 @@ export class ThreeCharacterStage {
     }
   }
 
+  public resize(width: number, height: number) {
+    const safeW = Math.max(160, Math.round(width));
+    const safeH = Math.max(160, Math.round(height));
+    if (this.canvas.width === safeW && this.canvas.height === safeH) return;
+    this.renderer.setSize(safeW, safeH, false);
+    this.camera.aspect = safeW / safeH;
+    this.camera.fov = safeW > safeH ? 34 : 36;
+    this.camera.updateProjectionMatrix();
+  }
+
   public syncConfig(config: Character3DConfig) {
     this.currentConfig = config;
     const key = [
@@ -707,7 +717,9 @@ export class ThreeCharacterStage {
     elapsedSec: number,
     beatIdx: number,
     isPlaying: boolean,
-    motionSpeed = 1.0
+    motionSpeed = 1.0,
+    dialogueText = '',
+    beatProgress = 0
   ): HTMLCanvasElement {
     const dt = THREE.MathUtils.clamp(Math.abs(elapsedSec - this.lastElapsed), 0.008, 0.08);
     this.lastElapsed = elapsedSec;
@@ -778,6 +790,32 @@ export class ThreeCharacterStage {
           break;
       }
 
+      // Dialogue-driven 3D character acting reactions (question tilt, exclamation gesture, syllable lip-sync)
+      const lowerDlg = (dialogueText || '').toLowerCase();
+      const dlgWords = lowerDlg.split(/\s+/).filter(Boolean);
+      const curWord = dlgWords[Math.min(Math.max(dlgWords.length - 1, 0), Math.floor(beatProgress * Math.max(dlgWords.length, 1)))] || '';
+      const hasQuestion = lowerDlg.includes('?') || /^(what|why|how|who)\b/.test(curWord);
+      const hasExclaim = lowerDlg.includes('!') || /\b(roar|boom|wow|stop|amazing|secret|king|laugh|haha)\b/.test(curWord);
+      const hasLaugh = /\b(haha|hehe|laugh|funny|joke)\b/.test(lowerDlg);
+
+      if (isPlaying && dialogueText) {
+        if (hasQuestion) {
+          torsoTiltZ += 0.12;
+          headTurnY += 0.16;
+          rArmX -= 0.32;
+        }
+        if (hasExclaim) {
+          hoverY += 0.06;
+          lArmX -= 0.45;
+          rArmX -= 0.52;
+          headNodX += Math.sin(t * 9) * 0.11;
+        }
+        if (hasLaugh) {
+          hoverY += Math.abs(Math.sin(t * 9.5)) * 0.09;
+          torsoTiltX -= 0.08;
+        }
+      }
+
       // Smoothly damp character joints
       bodyPivot.position.y = THREE.MathUtils.damp(bodyPivot.position.y, hoverY, 7, dt);
       bodyPivot.rotation.y = THREE.MathUtils.damp(bodyPivot.rotation.y, rootRotY, 6, dt);
@@ -792,9 +830,10 @@ export class ThreeCharacterStage {
       leftLeg.rotation.x = THREE.MathUtils.damp(leftLeg.rotation.x, legSwing, 8, dt);
       rightLeg.rotation.x = THREE.MathUtils.damp(rightLeg.rotation.x, -legSwing, 8, dt);
 
-      // Voice-reactive speech mouth equalizer
+      // Dialogue-syllable reactive speech mouth equalizer
+      const vowelBoost = /[ao]/i.test(curWord) ? 1.25 : 0.95;
       const mouthScaleY = isPlaying
-        ? 0.55 + Math.abs(Math.sin(t * 16.5) * Math.cos(t * 7.2)) * 2.3
+        ? (0.55 + Math.abs(Math.sin(t * 16.5) * Math.cos(t * 7.2)) * 2.35 * vowelBoost)
         : 0.65 + Math.abs(Math.sin(t * 3.0)) * 0.35;
       mouthBar.scale.y = THREE.MathUtils.damp(mouthBar.scale.y, mouthScaleY, 18, dt);
 

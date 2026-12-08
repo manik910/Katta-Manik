@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     )
 
     # Channel preferences
-    channel_name: str = Field(default="AI Tech Studio", alias="CHANNEL_NAME")
+    channel_name: str = Field(default="Katta Manik", alias="CHANNEL_NAME")
     channel_niche: str = Field(default="AI and data science tips", alias="CHANNEL_NICHE")
     channel_language: SupportedLanguage = Field(default="English", alias="CHANNEL_LANGUAGE")
     target_region: str = Field(default="IN", alias="TARGET_REGION")
@@ -94,6 +94,9 @@ class Settings(BaseSettings):
     retry_base_delay_sec: float = Field(default=2.0, ge=0.2, alias="RETRY_BASE_DELAY_SEC")
     output_dir: Path = Field(default=Path("output"), alias="OUTPUT_DIR")
     logs_dir: Path = Field(default=Path("logs"), alias="LOGS_DIR")
+    database_path: Path = Field(
+        default=Path("database/ai_youtube_office.db"), alias="DATABASE_PATH"
+    )
 
     @property
     def language_iso(self) -> str:

@@ -14,6 +14,12 @@ export interface ExportBeat {
   endSec: number;
   spokenLine: string;
   onScreenText: string;
+  slugline?: string;
+  shotType?: string;
+  speaker?: string;
+  actingEmotion?: 'happy' | 'roaring' | 'shocked' | 'brave' | 'emotional' | 'laughing';
+  actingAction?: string;
+  animalKind?: string;
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -90,11 +96,17 @@ export async function exportThumbnailJpeg(options: {
   backgroundSrc: string;
   nicheKicker: string;
   titleText: string;
+  subline?: string;
+  badgeText?: string;
+  sourceSummary?: string;
+  accentColor?: string;
   channelName?: string;
+  videoFormat?: 'short' | 'long';
   filename?: string;
 }): Promise<void> {
-  const width = 1080;
-  const height = 1920;
+  const isLong = options.videoFormat === 'long';
+  const width = isLong ? 1280 : 1080;
+  const height = isLong ? 720 : 1920;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -109,31 +121,136 @@ export async function exportThumbnailJpeg(options: {
     ctx.fillRect(0, 0, width, height);
   }
 
+  const accent = options.accentColor || '#38bdf8';
+  const padX = isLong ? 72 : 84;
+
+  // Cinematic dark scrim for crisp readability over real-world photography
   const grad = ctx.createLinearGradient(0, 0, 0, height);
-  grad.addColorStop(0, 'rgba(10, 15, 28, 0.45)');
-  grad.addColorStop(0.5, 'rgba(10, 15, 28, 0.72)');
-  grad.addColorStop(1, 'rgba(10, 15, 28, 0.90)');
+  grad.addColorStop(0, 'rgba(6, 10, 20, 0.56)');
+  grad.addColorStop(0.42, 'rgba(6, 10, 20, 0.68)');
+  grad.addColorStop(0.78, 'rgba(6, 10, 20, 0.88)');
+  grad.addColorStop(1, 'rgba(6, 10, 20, 0.96)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, width, height);
 
-  const brandName = (options.channelName || 'AI Tech Studio').trim();
+  // Subtle side vignette
+  const sideGrad = ctx.createLinearGradient(0, 0, width, 0);
+  sideGrad.addColorStop(0, 'rgba(6, 10, 20, 0.52)');
+  sideGrad.addColorStop(0.65, 'rgba(6, 10, 20, 0.08)');
+  sideGrad.addColorStop(1, 'rgba(6, 10, 20, 0.36)');
+  ctx.fillStyle = sideGrad;
+  ctx.fillRect(0, 0, width, height);
 
-  ctx.fillStyle = '#93c5fd';
-  ctx.font = '600 40px "Plus Jakarta Sans", system-ui, sans-serif';
-  ctx.fillText(options.nicheKicker.slice(0, 44), 84, 650);
+  const brandName = (options.channelName || 'kattamanik').trim();
+  const handle = brandName.startsWith('@') ? brandName : `@${brandName}`;
 
-  ctx.fillStyle = '#f8fafc';
-  ctx.font = '700 84px "Plus Jakarta Sans", system-ui, sans-serif';
-  const lines = wrapCanvasText(ctx, options.titleText, width - 168, 4);
-  let y = 760;
-  for (const line of lines) {
-    ctx.fillText(line, 84, y);
-    y += 108;
-  }
+  // Top Accent Stripe
+  ctx.fillStyle = accent;
+  ctx.fillRect(0, 0, width, isLong ? 8 : 12);
+
+  // Top Header Row: Verified Badge + Format Tag
+  const badgeLabel = (options.badgeText || 'FACT-CHECKED · VERIFIED').toUpperCase();
+  ctx.font = `700 ${isLong ? 22 : 28}px "JetBrains Mono", monospace`;
+  const badgeW = Math.min(width - padX * 2 - 200, ctx.measureText(badgeLabel).width + 36);
+  const topY = isLong ? 54 : 96;
+  ctx.fillStyle = accent;
+  ctx.fillRect(padX, topY, badgeW, isLong ? 42 : 54);
+  ctx.fillStyle = '#060a14';
+  ctx.fillText(badgeLabel, padX + 18, topY + (isLong ? 29 : 37));
 
   ctx.fillStyle = '#e2e8f0';
-  ctx.font = '600 36px "JetBrains Mono", monospace';
-  ctx.fillText(`@${brandName} · 9:16 Shorts`, 84, height - 110);
+  ctx.font = `600 ${isLong ? 22 : 28}px "JetBrains Mono", monospace`;
+  const fmtText = isLong ? '16:9 HD VIDEO' : '9:16 SHORTS';
+  const fmtW = ctx.measureText(fmtText).width;
+  ctx.fillText(fmtText, width - padX - fmtW, topY + (isLong ? 29 : 37));
+
+  // Niche Kicker
+  ctx.fillStyle = accent;
+  ctx.font = `700 ${isLong ? 26 : 36}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.fillText(options.nicheKicker.toUpperCase().slice(0, 44), padX, isLong ? 174 : 520);
+
+  // Dynamic Topic / Script Headline with drop shadow
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+  ctx.shadowBlur = 18;
+  ctx.shadowOffsetY = 5;
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `800 ${isLong ? 66 : 86}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  const lines = wrapCanvasText(
+    ctx,
+    options.titleText,
+    width - padX * 2,
+    isLong ? 3 : 4
+  );
+  let y = isLong ? 256 : 630;
+  for (const line of lines) {
+    ctx.fillText(line, padX, y);
+    y += isLong ? 80 : 104;
+  }
+  ctx.restore();
+
+  // Accent bar + Script Hook Subline
+  ctx.fillStyle = accent;
+  ctx.fillRect(padX, y - (isLong ? 40 : 54), isLong ? 120 : 160, isLong ? 6 : 8);
+
+  if (options.subline) {
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = `500 ${isLong ? 28 : 38}px "Plus Jakarta Sans", system-ui, sans-serif`;
+    const subLines = wrapCanvasText(ctx, options.subline, width - padX * 2, 2);
+    let sy = y + (isLong ? 12 : 20);
+    for (const sline of subLines) {
+      ctx.fillText(sline, padX, sy);
+      sy += isLong ? 38 : 50;
+    }
+  }
+
+  // Verified Fact-Check Sources Bar
+  const sourceY = height - (isLong ? 142 : 230);
+  if (options.sourceSummary) {
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(padX, sourceY - (isLong ? 32 : 42), width - padX * 2, isLong ? 46 : 60);
+    ctx.fillStyle = accent;
+    ctx.fillRect(padX, sourceY - (isLong ? 32 : 42), 6, isLong ? 46 : 60);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = `500 ${isLong ? 21 : 28}px "JetBrains Mono", monospace`;
+    ctx.fillText(
+      options.sourceSummary.slice(0, isLong ? 84 : 58),
+      padX + 20,
+      sourceY - (isLong ? 2 : 4)
+    );
+  }
+
+  // Prominent YouTube Channel Branding Bar (@kattamanik)
+  const barH = isLong ? 74 : 112;
+  const barY = height - barH;
+  ctx.fillStyle = '#090e1a';
+  ctx.fillRect(0, barY, width, barH);
+  ctx.fillStyle = 'rgba(148, 163, 184, 0.25)';
+  ctx.fillRect(0, barY, width, 2);
+
+  // Red YouTube play emblem
+  const ytW = isLong ? 54 : 74;
+  const ytH = isLong ? 36 : 50;
+  const ytY = barY + (barH - ytH) / 2;
+  ctx.fillStyle = '#ef4444';
+  ctx.fillRect(padX, ytY, ytW, ytH);
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.moveTo(padX + ytW * 0.4, ytY + ytH * 0.26);
+  ctx.lineTo(padX + ytW * 0.4, ytY + ytH * 0.74);
+  ctx.lineTo(padX + ytW * 0.72, ytY + ytH * 0.5);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `800 ${isLong ? 32 : 44}px "Plus Jakarta Sans", system-ui, sans-serif`;
+  ctx.fillText(brandName, padX + ytW + 20, barY + barH * 0.64);
+
+  ctx.fillStyle = accent;
+  ctx.font = `600 ${isLong ? 22 : 30}px "JetBrains Mono", monospace`;
+  const rightMeta = `${handle} · SUBSCRIBE`;
+  const rightMetaW = ctx.measureText(rightMeta).width;
+  ctx.fillText(rightMeta, width - padX - rightMetaW, barY + barH * 0.62);
 
   const blob = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(
@@ -142,7 +259,10 @@ export async function exportThumbnailJpeg(options: {
       0.92
     );
   });
-  triggerBlobDownload(blob, options.filename || 'thumbnail_1080x1920.jpg');
+  triggerBlobDownload(
+    blob,
+    options.filename || (isLong ? `${brandName}_thumbnail_1280x720.jpg` : `${brandName}_thumbnail_1080x1920.jpg`)
+  );
 }
 
 export async function exportVoiceoverWav(audioDataUrl: string, filename = 'voiceover.wav') {
@@ -151,30 +271,70 @@ export async function exportVoiceoverWav(audioDataUrl: string, filename = 'voice
   triggerBlobDownload(blob, filename);
 }
 
-export async function renderAndDownloadShortVideo(options: {
+export interface StudioDatabaseSnapshot {
+  channelName: string;
+  niche: string;
+  language: string;
+  videoFormat?: 'short' | 'long';
+  creatorAngle?: string;
+  customPrompt?: string;
+  runId?: string | null;
+  managerDecision?: string | null;
+  scriptPackage?: Record<string, unknown> | null;
+  character3d?: Character3DConfig | null;
+  vfxConfig?: VfxConfig | null;
+  history?: Array<Record<string, unknown>>;
+  logs?: Array<Record<string, unknown>>;
+}
+
+export async function downloadProjectZipWithDatabase(
+  snapshot: StudioDatabaseSnapshot,
+  filename = 'katta_manik_office_with_database.zip'
+): Promise<void> {
+  const res = await fetch('/api/office/export-zip', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(snapshot),
+  });
+  if (!res.ok) {
+    let errMsg = 'Failed to build ZIP archive with database.';
+    try {
+      const data = await res.json();
+      if (data?.error) errMsg = data.error;
+    } catch {
+      // Non-JSON error response
+    }
+    throw new Error(errMsg);
+  }
+  const zipBlob = await res.blob();
+  triggerBlobDownload(zipBlob, filename);
+}
+
+export async function renderShortVideoBlob(options: {
   sceneUrls: string[];
   beats: ExportBeat[];
   audioDataUrl?: string | null;
   durationSec: number;
   channelName?: string;
+  videoFormat?: 'short' | 'long';
   vfxConfig?: VfxConfig;
   character3d?: Character3DConfig;
-  filename?: string;
   onProgress?: (pct: number) => void;
-}): Promise<void> {
+}): Promise<Blob> {
   if (typeof MediaRecorder === 'undefined') {
     throw new Error('MediaRecorder is not supported in this browser.');
   }
 
-  const width = 720;
-  const height = 1280;
+  const isLong = options.videoFormat === 'long';
+  const width = isLong ? 1280 : 720;
+  const height = isLong ? 720 : 1280;
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context unavailable');
 
-  const brandName = (options.channelName || 'AI Tech Studio').trim();
+  const brandName = (options.channelName || 'kattamanik').trim();
   const activeVfx = options.vfxConfig || DEFAULT_VFX_CONFIG;
 
   const images = await Promise.all(
@@ -247,9 +407,18 @@ export async function renderAndDownloadShortVideo(options: {
         const ratio = Math.min(1, elapsedSec / totalDurSec);
         options.onProgress?.(Math.round(ratio * 100));
 
-        const beatIdx = Math.min(beatCount - 1, Math.floor(ratio * beatCount));
+        const exactBeat = ratio * beatCount;
+        const beatIdx = Math.min(beatCount - 1, Math.floor(exactBeat));
+        const beatProgress = Math.max(0, Math.min(1, exactBeat - beatIdx));
         const characterCanvas = threeStage
-          ? threeStage.renderAt(elapsedSec, beatIdx, true, activeVfx.motionSpeed)
+          ? threeStage.renderAt(
+              elapsedSec,
+              beatIdx,
+              true,
+              activeVfx.motionSpeed,
+              options.beats[beatIdx]?.spokenLine || '',
+              beatProgress
+            )
           : null;
 
         renderShortFrame({
@@ -289,10 +458,26 @@ export async function renderAndDownloadShortVideo(options: {
     const videoBlob = await stopPromise;
     if (audioCtx) await audioCtx.close();
 
-    triggerBlobDownload(videoBlob, options.filename || 'ai_youtube_short_9x16.webm');
+    return videoBlob;
   } finally {
     if (threeStage) {
       threeStage.dispose();
     }
   }
+}
+
+export async function renderAndDownloadShortVideo(options: {
+  sceneUrls: string[];
+  beats: ExportBeat[];
+  audioDataUrl?: string | null;
+  durationSec: number;
+  channelName?: string;
+  videoFormat?: 'short' | 'long';
+  vfxConfig?: VfxConfig;
+  character3d?: Character3DConfig;
+  filename?: string;
+  onProgress?: (pct: number) => void;
+}): Promise<void> {
+  const videoBlob = await renderShortVideoBlob(options);
+  triggerBlobDownload(videoBlob, options.filename || 'ai_youtube_short_9x16.webm');
 }

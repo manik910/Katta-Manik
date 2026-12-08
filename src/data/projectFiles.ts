@@ -18,6 +18,9 @@ import uploaderPyRaw from '../../ai_youtube_office/src/agents/uploader.py?raw';
 import testResearcherPyRaw from '../../ai_youtube_office/tests/test_researcher.py?raw';
 import testWriterPyRaw from '../../ai_youtube_office/tests/test_writer.py?raw';
 import testPipelinePyRaw from '../../ai_youtube_office/tests/test_pipeline_agents.py?raw';
+import databaseSchemaSqlRaw from '../../ai_youtube_office/database/schema.sql?raw';
+import databasePyRaw from '../../ai_youtube_office/src/database/db.py?raw';
+import testDatabasePyRaw from '../../ai_youtube_office/tests/test_database.py?raw';
 
 export interface ProjectFile {
   path: string;
@@ -162,6 +165,30 @@ export const PROJECT_FILES: ProjectFile[] = [
     content: testResearcherPyRaw,
   },
   {
+    path: 'ai_youtube_office/database/schema.sql',
+    folder: 'database',
+    name: 'schema.sql',
+    role: 'SQLite 3 relational schema for channels, video runs, 3D characters, VFX, history & audit logs',
+    stage: 7,
+    content: databaseSchemaSqlRaw,
+  },
+  {
+    path: 'ai_youtube_office/src/database/db.py',
+    folder: 'src/database',
+    name: 'db.py',
+    role: 'Python sqlite3 OfficeDatabase repository writing to database/ai_youtube_office.db',
+    stage: 7,
+    content: databasePyRaw,
+  },
+  {
+    path: 'ai_youtube_office/tests/test_database.py',
+    folder: 'tests',
+    name: 'test_database.py',
+    role: 'Offline pytest unit tests for SQLite 3 database schema and persistence',
+    stage: 7,
+    content: testDatabasePyRaw,
+  },
+  {
     path: 'ai_youtube_office/.env.example',
     folder: 'root',
     name: '.env.example',
@@ -289,6 +316,10 @@ export const FOLDER_TREE_TEXT = `ai_youtube_office/
 ├── pyproject.toml
 ├── requirements.txt
 ├── README.md
+├── database/
+│   ├── ai_youtube_office.db    # Live SQLite 3 database (bundled in ZIP)
+│   ├── schema.sql              # 8-table relational SQL schema
+│   └── studio_export.json      # JSON snapshot of live studio records
 ├── output/
 │   └── .gitkeep
 ├── logs/
@@ -298,6 +329,9 @@ export const FOLDER_TREE_TEXT = `ai_youtube_office/
 │   ├── config.py
 │   ├── state.py
 │   ├── graph.py                # Full 7-agent LangGraph StateGraph
+│   ├── database/
+│   │   ├── __init__.py
+│   │   └── db.py               # Python sqlite3 database manager
 │   ├── utils/
 │   │   ├── __init__.py
 │   │   ├── logger.py
@@ -315,7 +349,8 @@ export const FOLDER_TREE_TEXT = `ai_youtube_office/
     ├── __init__.py
     ├── test_researcher.py
     ├── test_writer.py
-    └── test_pipeline_agents.py`;
+    ├── test_pipeline_agents.py
+    └── test_database.py`;
 
 export function buildBootstrapScript(): string {
   const lines: string[] = [

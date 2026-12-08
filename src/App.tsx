@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   Check,
   Copy,
+  Database,
   Download,
   FileCode2,
   FolderOpen,
@@ -13,13 +14,28 @@ import {
   AGENT_ROADMAP,
   FOLDER_TREE_TEXT,
   PROJECT_FILES,
-  buildBootstrapScript,
   type ProjectFile,
 } from './data/projectFiles';
+import {
+  downloadProjectZipWithDatabase,
+  type StudioDatabaseSnapshot,
+} from './utils/studioExport';
 import OfficeFloor from './components/OfficeFloor';
 
 type WorkspaceTab = 'office' | 'explorer' | 'architecture' | 'setup' | 'tests';
 type LanguageChoice = 'English' | 'Telugu' | 'Hindi';
+type VideoFormatChoice = 'short' | 'long';
+
+const VIDEO_FORMAT_STORAGE_KEY = 'katta_manik_video_format_v1';
+
+function loadSavedVideoFormat(): VideoFormatChoice {
+  try {
+    const saved = window.localStorage.getItem(VIDEO_FORMAT_STORAGE_KEY);
+    return saved === 'long' ? 'long' : 'short';
+  } catch {
+    return 'short';
+  }
+}
 
 interface SimulatedTopic {
   topic: string;
@@ -225,8 +241,24 @@ export default function App() {
   const [fileQuery, setFileQuery] = useState<string>('');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [selectedLanguage, setSelectedLanguage] = useState<LanguageChoice>('English');
+  const [videoFormat, setVideoFormat] = useState<VideoFormatChoice>(() => loadSavedVideoFormat());
   const [nicheInput, setNicheInput] = useState<string>('AI and data science tips');
   const [selectedAgentId, setSelectedAgentId] = useState<number>(1);
+  const [isDownloadingZip, setIsDownloadingZip] = useState(false);
+  const studioSnapshotRef = useRef<StudioDatabaseSnapshot | null>(null);
+
+  const handleVideoFormatChange = useCallback((nextFormat: VideoFormatChoice) => {
+    setVideoFormat(nextFormat);
+    try {
+      window.localStorage.setItem(VIDEO_FORMAT_STORAGE_KEY, nextFormat);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, []);
+
+  const handleSnapshotUpdate = useCallback((snapshot: StudioDatabaseSnapshot) => {
+    studioSnapshotRef.current = snapshot;
+  }, []);
 
   const filteredFiles = useMemo(() => {
     const q = fileQuery.trim().toLowerCase();
@@ -265,8 +297,39 @@ export default function App() {
     }
   };
 
-  const handleDownloadBootstrap = () => {
-    triggerDownload('bootstrap_ai_youtube_office_full.sh', buildBootstrapScript());
+  const handleDownloadProjectZip = async () => {
+    if (isDownloadingZip) return;
+    setIsDownloadingZip(true);
+    try {
+      let fallbackHistory: Array<Record<string, unknown>> = [];
+      let fallbackChannel = 'kattamanik';
+      let fallbackPrompt = '';
+      try {
+        const rawHist = window.localStorage.getItem('ai_youtube_office_published_history_v1');
+        if (rawHist) fallbackHistory = JSON.parse(rawHist);
+        const savedChannel = window.localStorage.getItem('katta_manik_channel_handle_v2');
+        fallbackChannel =
+          savedChannel && savedChannel.trim() && savedChannel.trim() !== 'AI Tech Studio'
+            ? savedChannel.trim()
+            : 'kattamanik';
+        fallbackPrompt =
+          window.localStorage.getItem('ai_youtube_office_custom_prompt_v1') || '';
+      } catch {
+        // Ignore storage read errors
+      }
+
+      const snapshot: StudioDatabaseSnapshot = studioSnapshotRef.current ?? {
+        channelName: fallbackChannel,
+        niche: nicheInput,
+        language: selectedLanguage,
+        videoFormat,
+        customPrompt: fallbackPrompt,
+        history: fallbackHistory,
+      };
+      await downloadProjectZipWithDatabase(snapshot);
+    } finally {
+      setIsDownloadingZip(false);
+    }
   };
 
   const codeLines = useMemo(() => activeFile.content.split('\n'), [activeFile.content]);
@@ -279,8 +342,10 @@ cp .env.example .env
 # System dependency for Agent 5 (Editor):
 # macOS: brew install ffmpeg | Ubuntu: sudo apt install ffmpeg`;
 
-  const envSnippet = `CHANNEL_NICHE="${nicheInput}"
+  const envSnippet = `CHANNEL_NAME="kattamanik"
+CHANNEL_NICHE="${nicheInput}"
 CHANNEL_LANGUAGE="${selectedLanguage}"
+VIDEO_FORMAT="${videoFormat === 'long' ? 'long_16_9' : 'shorts_9_16'}"
 TARGET_REGION="IN"
 YOUTUBE_API_KEY="paste_your_youtube_data_api_v3_key_here"
 GEMINI_API_KEY="paste_your_gemini_api_key_here"
@@ -306,7 +371,7 @@ YOUTUBE_OAUTH_CLIENT_SECRETS_FILE="secrets/client_secret.json"`;
           className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          AI YouTube Office
+          Katta Manik
         </a>
 
         <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
@@ -337,11 +402,12 @@ YOUTUBE_OAUTH_CLIENT_SECRETS_FILE="secrets/client_secret.json"`;
         <div className="flex items-center shrink-0">
           <button
             type="button"
-            onClick={handleDownloadBootstrap}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            disabled={isDownloadingZip}
+            onClick={handleDownloadProjectZip}
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" />
-            Download Full Project
+            <Database className="w-3.5 h-3.5" aria-hidden="true" />
+            {isDownloadingZip ? 'Building ZIP + DB...' : 'Download ZIP + DB'}
           </button>
         </div>
       </header>
@@ -495,32 +561,35 @@ YOUTUBE_OAUTH_CLIENT_SECRETS_FILE="secrets/client_secret.json"`;
           <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-slate-200">
             <div className="space-y-1.5">
               <p className="text-xs text-slate-500">
-                Complete 7-Agent LangGraph Office · Researcher &rarr; Writer &rarr; Voice &rarr; Visuals &rarr; Editor &rarr; Manager &rarr; Uploader
+                Katta Manik · 7-Agent LangGraph Office · Researcher &rarr; Writer &rarr; Voice &rarr; Visuals &rarr; Editor &rarr; Manager &rarr; Uploader
               </p>
               <h1 className="text-2xl font-bold tracking-tight text-slate-900 text-balance">
-                AI YouTube Office — Full Python LangGraph Pipeline
+                Katta Manik — AI YouTube Office
               </h1>
               <p className="text-sm text-slate-600 max-w-2xl">
-                End-to-end Shorts automation in English, Telugu, or Hindi: rising India topic scoring, search-grounded original scripting, edge-tts narration, Pexels 9:16 footage, FFmpeg + faster-whisper captions, human approval interrupt, and private YouTube upload with synthetic-media disclosure.
+                Free AI YouTube studio for <strong>@kattamanik</strong>: 3D animated office floor, real-world footage + 3D/VFX Long (16:9) &amp; Short (9:16) videos, AI hashtag suggestions, auto-updated topic &amp; source thumbnails, neural voiceover, and live SQLite auto-sync.
               </p>
             </div>
 
             <div className="text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1 shrink-0">
               <span>Region: India (IN)</span>
               <span aria-hidden="true">·</span>
-              <span>Shorts 9:16 (45–60s)</span>
+              <span>{videoFormat === 'long' ? 'Long 16:9 (2–4 min)' : 'Shorts 9:16 (45–60s)'}</span>
               <span aria-hidden="true">·</span>
-              <span>Python 3.11+</span>
+              <span>Auto-Sync SQLite</span>
             </div>
           </section>
 
-          {/* TAB 0: LIVE AI YOUTUBE OFFICE FLOOR */}
+          {/* TAB 0: LIVE KATTA MANIK OFFICE FLOOR */}
           {activeTab === 'office' && (
             <OfficeFloor
               niche={nicheInput}
               onNicheChange={setNicheInput}
               language={selectedLanguage}
               onLanguageChange={setSelectedLanguage}
+              videoFormat={videoFormat}
+              onVideoFormatChange={handleVideoFormatChange}
+              onSnapshotUpdate={handleSnapshotUpdate}
             />
           )}
 
